@@ -18,7 +18,7 @@ self.addEventListener('fetch', e => {
       if (r.ok) cache.put(e.request.url, r.clone());
       return r;
     } catch {
-      return (await cache.match(e.request.url)) || (e.request.mode === 'navigate' && await cache.match('./')) || Response.error();
+      return (await cache.match(e.request.url, {ignoreSearch: true})) || (e.request.mode === 'navigate' && await cache.match('./')) || Response.error();
     }
   })());
 });
