@@ -22,7 +22,7 @@ label{display:grid;gap:4px;color:var(--mut)}label>input,label>select{color:var(-
 .bar{height:14px;background:var(--soft);border:3px solid var(--line);width:100%}.bar i{display:block;height:100%;background:var(--grn)}
 canvas,.spr{image-rendering:pixelated;image-rendering:crisp-edges;image-rendering:pixelated}
 section[hidden]{display:none}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.calmo *,.calmo *::before,.calmo *::after{animation:none!important;transition:none!important}
 
 header{padding:12px 0 8px}
 header h1{font-size:22px}
@@ -113,3 +113,18 @@ header{padding-top:calc(12px + env(safe-area-inset-top,0px))}
 .btn.go{background:#5fd07a;color:var(--dk)}#abre em{background:#5fd07a;color:#1d1b2e;box-shadow:0 -4px 0 #1d1b2e,0 4px 0 #1d1b2e,-4px 0 0 #1d1b2e,4px 0 0 #1d1b2e}
 textarea{font:inherit;color:var(--ink);background:var(--soft);border:3px solid var(--line);border-radius:0;padding:8px 10px;width:100%;resize:vertical}
 dialog .erro{background:var(--red);color:#fff;padding:8px 12px}dialog .erro:empty{display:none}
+
+/* ---------- topo, paisagem e movimento ---------- */
+#paisagem{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;image-rendering:pixelated}
+#passeio{display:block;width:100%;height:60px;margin-top:-6px;touch-action:pan-y;cursor:pointer;border-bottom:4px solid var(--line)}
+.topo{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:4px 16px;align-items:center;padding-bottom:0}
+.estado{display:flex;flex-wrap:wrap;gap:2px 14px;font-size:19px}
+#relogio{display:grid;justify-items:end;line-height:1.15}#relogio b{font:15px/1.4 "Press Start 2P",VT323,monospace}#relogio span{font-size:20px;white-space:nowrap}
+#btema{padding:6px 9px;line-height:0}#btema img{width:26px;height:26px}
+main{will-change:transform}main .px{transition:transform .16s steps(4)}
+.salta{animation:salto .54s steps(6)!important}.bicho img,.ins div:not(.off) img,.alb div:not(.fut):not(.fug) img{animation:bob 1.2s steps(2) infinite}
+.time>:nth-child(2n) img,.ins>:nth-child(2n) img,.alb>:nth-child(2n) img,.m:nth-child(2n) .top img.spr{animation-delay:-.6s}.time>:nth-child(3n) img,.alb>:nth-child(3n) img{animation-delay:-.3s}
+@media(hover:hover){.bicho:hover img,.m:hover .top img.spr{animation:salto .6s steps(6) infinite}nav a:hover img{animation:salto .5s steps(5) infinite}}
+[hidden]{display:none!important}#aviso{margin-bottom:16px}
+@media(min-width:900px){#passeio{border:0;margin-bottom:0}}
+@media(max-width:700px){.topo{grid-template-columns:minmax(0,1fr) auto auto;gap:4px 10px}.topo h1{font-size:clamp(16px,5vw,22px)}.estado{order:5;grid-column:1/-1}#relogio b{font-size:13px}#relogio span{font-size:18px}}

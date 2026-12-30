@@ -11,6 +11,7 @@ Funciona no celular e no computador, sincroniza entre os dois e abre sem interne
 - **Comida:** calorias, proteína, porções de cada prato e lista de compras, calculadas pelo peso
 - **Time:** acampamento, evolução dos bichos, álbum e insígnias
 - **Jornada:** datas importantes, gráficos de peso e cintura, cópia dos dados
+- **Visual:** tema claro e escuro, cenário que acompanha o mouse e movimento que dá para desligar
 
 O botão "Ver demonstração", na tela de login, abre tudo com dados inventados.
 

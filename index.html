@@ -10,16 +10,20 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icones/icone-32.png" type="image/png">
 <link rel="apple-touch-icon" href="icones/icone-180.png">
-<link rel="stylesheet" href="estilo.css?v=ec63f92a">
+<script>try{const l=localStorage,t=l.getItem('fxtema'),m=l.getItem('fxmov')||'',d=document.documentElement;if(t)d.dataset.theme=t;if(m.includes('n')||!m.includes('s')&&matchMedia('(prefers-reduced-motion:reduce)').matches)d.classList.add('calmo')}catch{}</script>
+<link rel="stylesheet" href="estilo.css?v=b09945b8">
 <script src="nuvem.js?v=faab8aa4" type="module"></script>
 </head><body>
-<header class="wrap row sp"><h1>Fauna XP</h1><div class="row"><span id="streak"></span><span id="sync" class="mut" role="status">Carregando…</span></div></header>
+<canvas id="paisagem" aria-hidden="true"></canvas>
+<header class="wrap topo"><h1>Fauna XP</h1><div class="estado"><span id="streak"></span><span id="sync" class="mut" role="status">Carregando…</span></div><time id="relogio"><b></b><span></span></time><button id="btema" class="btn alt" data-a="tema" aria-label="Mudar o tema"></button></header>
+<canvas id="passeio" aria-hidden="true"></canvas>
 <nav id="nav" aria-label="Seções"></nav>
 
 <main class="wrap" style="padding-top:12px">
+<div class="px row sp" id="aviso" hidden><span>Seu aparelho está com as animações desligadas, então os bichos ficam parados.</span><button class="btn go" data-a="mov">Ligar movimento</button></div>
 <section id="s-hoje"><div class="hoje">
  <div class="cena stack">
-  <div class="px tela"><div style="position:relative" id="palco"><canvas id="cv" width="104" height="66" role="img" aria-label="Batalha da semana. Toque nos bichos ou no chão para interagir"></canvas><div class="hp" id="hpw"></div><div class="hp" id="hpa"></div></div><div id="fala" aria-hidden="true">Preparando a rota…</div><div id="falasr" class="sr" aria-live="polite"></div><div id="brinca" class="row"><button class="btn alt" data-a="carinho">Carinho</button><button class="btn alt" data-a="provoca">Provocar</button><button class="btn alt" data-a="som" id="bsom">Som: não</button></div></div>
+  <div class="px tela"><div style="position:relative" id="palco"><canvas id="cv" width="104" height="66" role="img" aria-label="Batalha da semana. Toque nos bichos ou no chão para interagir"></canvas><div class="hp" id="hpw"></div><div class="hp" id="hpa"></div></div><div id="fala" aria-hidden="true">Preparando a rota…</div><div id="falasr" class="sr" aria-live="polite"></div><div id="brinca" class="row"><button class="btn alt" data-a="carinho">Carinho</button><button class="btn alt" data-a="provoca">Provocar</button><button class="btn alt" data-a="som" id="bsom">Som: não</button><button class="btn alt" data-a="mov" id="bmov">Movimento: sim</button></div></div>
   <div class="px" id="previa" hidden></div>
   <div class="px" id="dia"></div>
  </div>
@@ -37,5 +41,5 @@
 
 <dialog id="dlg"></dialog><div id="mini" hidden aria-hidden="true"><canvas width="104" height="66"></canvas></div><canvas id="veu" hidden aria-hidden="true"></canvas><button id="abre" hidden aria-label="Entrar no Fauna XP"></button>
 <div id="login" hidden></div><input type="file" id="arq" accept=".json,application/json" hidden>
-<script src="app.js?v=c4bce0ac"></script>
+<script src="app.js?v=b2844e3a"></script>
 </body></html>
