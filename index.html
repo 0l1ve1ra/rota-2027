@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Rota 2027</title>
+<meta name="description" content="Rotina em forma de RPG 8-bit: estudo, treino, água, comida e sono viram golpes, evolução e insígnias.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#8fd8e6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c3a42" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-title" content="Rota 2027">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icones/icone-32.png" type="image/png">
+<link rel="apple-touch-icon" href="icones/icone-180.png">
+<link rel="stylesheet" href="estilo.css">
+<script src="nuvem.js" type="module"></script>
+</head><body>
+<header class="wrap row sp"><h1>Rota 2027</h1><div class="row"><span id="streak"></span><span id="sync" class="mut" role="status">Carregando…</span></div></header>
+<nav id="nav" aria-label="Seções"></nav>
+
+<main class="wrap" style="padding-top:12px">
+<section id="s-hoje"><div class="hoje">
+ <div class="cena stack">
+  <div class="px tela"><div style="position:relative" id="palco"><canvas id="cv" width="104" height="66" role="img" aria-label="Batalha da semana. Toque nos bichos ou no chão para interagir"></canvas><div class="hp" id="hpw"></div><div class="hp" id="hpa"></div></div><div id="fala" aria-hidden="true">Preparando a rota…</div><div id="falasr" class="sr" aria-live="polite"></div><div id="brinca" class="row"><button class="btn alt" data-a="carinho">Carinho</button><button class="btn alt" data-a="provoca">Provocar</button><button class="btn alt" data-a="som" id="bsom">Som: não</button></div></div>
+  <div class="px" id="previa" hidden></div>
+  <div class="px" id="dia"></div>
+ </div>
+ <div class="stack" id="missoes"></div>
+</div></section>
+
+<section id="s-semana" hidden><div class="stack" id="semana"></div></section>
+
+<section id="s-comida" hidden><div class="stack" id="comida"></div></section>
+
+<section id="s-time" hidden><div class="stack" id="time"></div></section>
+
+<section id="s-jornada" hidden><div class="stack" id="jornada"></div></section>
+</main>
+
+<dialog id="dlg"></dialog><div id="mini" hidden aria-hidden="true"><canvas width="104" height="66"></canvas></div><canvas id="veu" hidden aria-hidden="true"></canvas><button id="abre" hidden aria-label="Entrar na Rota 2027"></button>
+<div id="login" hidden></div><input type="file" id="arq" accept=".json,application/json" hidden>
+<script src="app.js"></script>
+</body></html>
