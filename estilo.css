@@ -109,3 +109,7 @@ header{padding-top:calc(12px + env(safe-area-inset-top,0px))}
 #login .time2{display:flex;justify-content:center}#login .time2 img{width:clamp(38px,12vw,58px);animation:salto .8s steps(5) infinite}
 #login .erro{background:var(--red);color:#fff;padding:8px 12px}#login .erro:empty{display:none}
 #login .liga{background:none;text-decoration:underline;padding:6px 0;justify-self:start}
+
+.btn.go{background:#5fd07a;color:var(--dk)}#abre em{background:#5fd07a;color:#1d1b2e;box-shadow:0 -4px 0 #1d1b2e,0 4px 0 #1d1b2e,-4px 0 0 #1d1b2e,4px 0 0 #1d1b2e}
+textarea{font:inherit;color:var(--ink);background:var(--soft);border:3px solid var(--line);border-radius:0;padding:8px 10px;width:100%;resize:vertical}
+dialog .erro{background:var(--red);color:#fff;padding:8px 12px}dialog .erro:empty{display:none}

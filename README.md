@@ -1,6 +1,6 @@
-# Rota 2027
+# Fauna XP
 
-Rotina em forma de RPG 8-bit. Estudo, treino, água, comida e sono viram golpes contra o bicho da semana, fazem o time evoluir e rendem insígnias até dezembro de 2027.
+Rotina em forma de RPG 8-bit. Estudo, treino, água, comida e sono viram golpes contra um bicho da fauna brasileira por semana, fazem o time evoluir e rendem insígnias até dezembro de 2027.
 
 Funciona no celular e no computador, sincroniza entre os dois e abre sem internet.
 

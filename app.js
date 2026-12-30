@@ -1,4 +1,4 @@
-// Rota 2027: rotina em forma de RPG 8-bit. Sem framework e sem etapa de build.
+// Fauna XP: rotina em forma de RPG 8-bit. Sem framework e sem etapa de build.
 {
 /* ---------- util ---------- */
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -376,7 +376,7 @@ const ida=(L,d)=>L.filter(i=>TREINO.includes(i.kind)&&i.days.includes(d)).sort((
 const emenda=(a,b)=>{const g=mn(b.time)-(mn(a.time)+(+a.dur||60));return g>=0&&g<=FOLGA};
 const cabe=L=>L.every((x,i)=>!x.time||!i||!L[i-1].time||emenda(L[i-1],x));
 const seq=L=>L.map(i=>i.t+(i.time?' '+i.time:'')).join(', depois ');
-const DEFMAR=[{id:'m0',d:FIM,t:'Chegada da Rota 2027'}];
+const DEFMAR=[{id:'m0',d:FIM,t:'Chegada: fim da jornada'}];
 const S={cfg:{},days:{},pronto:false,modo:'espera'};
 let dia=hoje(),aba='hoje',perfilAg=null,lider=null;
 const cfg=()=>({meta:3,focos:'',idade:25,atv:1.6,plano:'fases',...S.cfg,agenda:S.cfg.agenda||DEFAG(),marcos:S.cfg.marcos||DEFMAR});
@@ -583,7 +583,7 @@ function quadroFesta(){const e=$('#cf');if(!e||!FE)return;const c=e.getContext('
 const veu=$('#veu'),vq=veu.getContext('2d');let V=null;
 function cortina(fn){if(V){V.fn();}V={t:0,fn,fez:0};veu.hidden=false;veu.width=innerWidth;veu.height=innerHeight}
 function quadroVeu(){const n=9,w=Math.ceil(veu.width/n),h=veu.height,t=V.t++;vq.clearRect(0,0,veu.width,h);let cheio=1;for(let i=0;i<n;i++){const u=t<=9?Math.max(0,Math.min(1,(t-i*.35)/6)):1-Math.max(0,Math.min(1,(t-10-i*.35)/6));if(u<1)cheio=0;const a=Math.ceil(h*u/40)*40;vq.fillStyle=i%2?'#1d1b2e':'#2a2744';vq.fillRect(i*w,i%2?0:h-a,w,a)}if(t===9){V.fez=1;V.fn()}if(t>=20){V=null;veu.hidden=true}}
-function abertura(){const e=$('#abre');if(calmo.matches||ls.get('rota27abre')===real()+'b')return;ls.set('rota27abre',real()+'b');e.innerHTML=`<strong>${[...'Rota'].map((c,i)=>`<span style="animation-delay:${i*.07}s">${c}</span>`).join('')}<br>${[...'2027'].map((c,i)=>`<span style="animation-delay:${.3+i*.07}s">${c}</span>`).join('')}</strong><div>${Object.keys(KIND).filter(k=>KIND[k].b).map((k,i)=>`<img class="spr" style="animation-delay:${i*.1}s" src="${sprite(KIND[k].b,2).url}" alt="">`).join('')}</div><em>Toque para começar</em>`;e.hidden=false;let foi=0;const sai=()=>{if(foi)return;foi=1;cortina(()=>{e.hidden=true;diz(humor())})};e.onclick=sai;setTimeout(sai,4200)}
+function abertura(){const e=$('#abre');if(calmo.matches||ls.get('rota27abre')===real()+'c')return;ls.set('rota27abre',real()+'c');e.innerHTML=`<strong>${[...'Fauna'].map((c,i)=>`<span style="animation-delay:${i*.07}s">${c}</span>`).join('')}<br>${[...'XP'].map((c,i)=>`<span style="animation-delay:${.3+i*.07}s">${c}</span>`).join('')}</strong><div>${Object.keys(KIND).filter(k=>KIND[k].b).map((k,i)=>`<img class="spr" style="animation-delay:${i*.1}s" src="${sprite(KIND[k].b,2).url}" alt="">`).join('')}</div><em>Toque para começar</em>`;e.hidden=false;let foi=0;const sai=()=>{if(foi)return;foi=1;cortina(()=>{e.hidden=true;diz(humor())})};e.onclick=sai;setTimeout(sai,4200)}
 
 /* ---------- relogio unico ---------- */
 let acum=0,antes=0;
@@ -614,7 +614,7 @@ function rHoje(){const D=day(dia),c=cfg(),n=semDe(dia),w=selv(n),x=xpSem(n),hp=M
  const f=focosDe(dia),ne=nEst(D),nb=Math.max(c.meta+1,Object.keys(D.e||{}).filter(i=>D.e[i]).length?Math.max(...Object.keys(D.e).filter(i=>D.e[i]).map(Number))+1:0);
  const T=treinosDe(dia),ma=metaAgua(dia),ag=D.agua||0,is=k=>ms.find(m=>m.k===k)?.ok?'ok':'';
  const rotulo=k=>{const i=agendaDe(dia).filter(x=>x.kind===k),a=i.find(x=>!x.opt)||i[0];return a?[(a.opt?'Opcional':'No plano')+(a.time?', '+a.time:''),a.opt?'bonus':'']:['Extra','bonus']};const trk=TREINO.map(k=>[k,D.tr?.[k]]),fez=trk.filter(a=>a[1]).length,tOk=T.length&&T.every(k=>D.tr?.[k]);
- $('#missoes').innerHTML=`<div class="px m ${is('estudo')}" data-m="estudo">${cab('estudo',0,`${ne} h ${ne===1?'feita':'feitas'}. Meta ${D.leve?1:c.meta} h, bônus na ${c.meta+1}ª`,'20 XP/h')}<div class="tg">${Array.from({length:nb},(_,i)=>tg('est',i,D.e?.[i],f[i]||'Livre',i>=c.meta?'Bônus':`Bloco ${i+1}`,i>=c.meta?'bonus':'')).join('')}</div>${dia===t?`<div class="row" style="margin-top:10px">${tim?`<b id="tempo" style="font:22px 'Press Start 2P',monospace">--:--</b><button class="btn alt" data-a="tstop">Parar cronômetro</button>`:`<button class="btn" data-a="tgo">Começar 50 min de foco</button><span class="mut">Marca o bloco sozinho no fim</span>`}</div>`:''}</div>
+ $('#missoes').innerHTML=`<div class="px m ${is('estudo')}" data-m="estudo">${cab('estudo',0,`${ne} h ${ne===1?'feita':'feitas'}. Meta ${D.leve?1:c.meta} h, bônus na ${c.meta+1}ª`,'20 XP/h')}<div class="tg">${Array.from({length:nb},(_,i)=>tg('est',i,D.e?.[i],f[i]||'Livre',i>=c.meta?'Bônus':`Bloco ${i+1}`,i>=c.meta?'bonus':'')).join('')}</div>${dia===t?`<div class="row" style="margin-top:10px">${tim?`<b id="tempo" style="font:22px 'Press Start 2P',monospace">--:--</b><button class="btn alt" data-a="tstop">Parar cronômetro</button>`:`<button class="btn go" data-a="tgo">Começar 50 min de foco</button><span class="mut">Marca o bloco sozinho no fim</span>`}</div>`:''}</div>
  <div class="px m ${tOk||(!T.length&&fez)?'ok':''}" data-m="treino"><div class="top">${img(KIND[T[0]||'muay'].b,est(T[0]||'muay'))}<div><b>Treino</b><div class="mut">${T.length?'1 check-in: '+esc(seq(ida(agendaDe(dia),dt(dia).getDay()).filter(i=>!i.opt))):'Dia de descanso. Se treinar, soma do mesmo jeito'}</div></div><span class="xp">40 XP cada</span></div><div class="tg">${trk.map(([k,o])=>tg('tr',k,o,KIND[k].n,...rotulo(k))).join('')}</div></div>
  <div class="px m ${is('agua')}" data-m="agua">${cab('agua',0,`${nf(ag)} de ${nf(ma)} ml`,'15 XP')}<div class="tanque"><i id="nivel" style="height:${aguaVis}%"></i></div><div class="row" style="margin-top:10px"><button class="btn" data-a="agua" data-v="250">+250 ml</button><button class="btn" data-a="agua" data-v="500">+500 ml</button><button class="btn alt" data-a="agua" data-v="-250">Tirar 250</button></div></div>
  <div class="px m ${is('comida')}" data-m="comida">${cab('comida',0,`${nRef(D)} de 5 refeições. Com ${D.leve?3:4} já bate a meta`,'6 XP cada')}<div class="tg" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">${REFS.map(([r,n])=>tg('ref',r,D.ref?.[r],n,M[r][opc(dia,r)][0])).join('')}</div></div>
@@ -665,7 +665,7 @@ const TELA={hoje:rHoje,semana:rSemana,comida:rComida,time:rTime,jornada:rJornada
 function render(){infoCena();const s=sequencia();$('#streak').textContent=s?`Sequência: ${s} ${s===1?'dia':'dias'}`:'';const a=document.activeElement,id=a?.id,v={};$$('main input,main select').forEach(e=>{if(e.dataset.mexeu)v[e.id]=e.value});TELA[aba]();for(const k in v){const e=document.getElementById(k);if(e){e.value=v[k];e.dataset.mexeu=1}}if(id&&document.getElementById(id)!==a)document.getElementById(id)?.focus()}
 /* ---------- eventos ---------- */
 const ACT={
- baixa(){baixaCopia()},traz(){$('#arq').click()},sai(){if(S.modo!=='nuvem')location.reload();else if(ses.pendente()||Object.values(fila).some(Boolean))sync('Ainda falta sincronizar. Conecte à internet antes de sair.');else Nuvem.sair()},
+ baixa(){baixaCopia()},traz(){trazer('Trazer dados','O que vier no arquivo entra no lugar da ficha, da semana e das datas atuais.','Cancelar')},sai(){if(S.modo!=='nuvem')location.reload();else if(ses.pendente()||Object.values(fila).some(Boolean))sync('Ainda falta sincronizar. Conecte à internet antes de sair.');else Nuvem.sair()},
  carinho(){carinho()},provoca(){cutuca()},som(){somOn=!somOn;ls.set('rota27som',somOn);$('#bsom').textContent='Som: '+(somOn?'sim':'não');som('ok')},
  mostra(v){const w=selv(semDe(dia));if(v==='evo'){const b=KIND[lider||'estudo'].b;festa({tipo:'evo',k:b,de:1,pra:2,t0:'O que está acontecendo?',t:`${SP[b].n} evoluiu!`,s:'É assim que vai ser quando ele crescer de verdade.'})}else if(v==='cap')festa({tipo:'cap',k:w.k,g:w.g,t0:'Ele parou de lutar…',t:`${SP[w.k].n} capturado!`,s:'Na rota de verdade, isso custa 850 de dano na semana.'});else if(v==='dia')festa({tipo:'dia',t0:'Olha quem veio comemorar',t:'Dia perfeito!',s:'Acontece quando você bate todas as metas do dia.'});else{lider=v;render();golpe(0,v);diz(frase(v,0))}},
  aula(v){const[i,ds]=v.split('|'),d=+ds,pf=perfilAg||perfilDe(hoje()),C=cfg().agenda;let L=C[pf].map(x=>({...x,days:[...x.days]}));
@@ -707,7 +707,7 @@ let ult=real(),eraDemo=demo();setInterval(()=>{const t=real();if(t!==ult){if(era
 $('#bsom').textContent='Som: '+(somOn?'sim':'não');
 const time2=()=>`<div class="time2">${Object.keys(KIND).filter(k=>KIND[k].b).map((k,i)=>`<img class="spr" style="animation-delay:${i*.1}s" src="${sprite(KIND[k].b,2).url}" alt="">`).join('')}</div>`;
 let entrou=false;
-function telaLogin(){const e=$('#login');e.innerHTML=`<div class="px">${time2()}<h1>Rota 2027</h1>${Nuvem.configurado?`<form id="flo"><label>E-mail<input id="lem" type="email" autocomplete="username" required></label><label>Senha<input id="lse" type="password" autocomplete="current-password" required></label><button class="btn">Entrar</button></form><button class="liga" id="lesq">Esqueci a senha</button>`:'<p>Falta ligar o site ao seu Firebase: preencha o arquivo firebase-config.js e atualize a página.</p>'}<p class="erro" id="ler" role="alert"></p><button class="btn alt" id="lde">Ver demonstração</button></div>`;e.hidden=false;
+function telaLogin(){const e=$('#login');e.innerHTML=`<div class="px">${time2()}<h1>Fauna XP</h1>${Nuvem.configurado?`<form id="flo"><label>E-mail<input id="lem" type="email" autocomplete="username" required></label><label>Senha<input id="lse" type="password" autocomplete="current-password" required></label><button class="btn go">Entrar</button></form><button class="liga" id="lesq">Esqueci a senha</button>`:'<p>Falta ligar o site ao seu Firebase: preencha o arquivo firebase-config.js e atualize a página.</p>'}<p class="erro" id="ler" role="alert"></p><button class="btn alt" id="lde">Ver demonstração</button></div>`;e.hidden=false;
  const erro=t=>$('#ler').textContent=t;$('#lde').onclick=vitrine;
  if(!Nuvem.configurado)return;
  $('#flo').onsubmit=async ev=>{ev.preventDefault();erro('');const b=ev.submitter||$('#flo .btn');b.disabled=true;b.textContent='Entrando…';try{await Nuvem.entrar($('#lem').value.trim(),$('#lse').value)}catch(x){erro(Nuvem.explica(x));b.disabled=false;b.textContent='Entrar'}};
@@ -717,17 +717,20 @@ function conecta(u){S.modo='nuvem';comeca();sync('Carregando…');
  ses=Nuvem.abrir(u.uid,{aoEstado:t=>{if(!Object.values(fila).some(Boolean))sync(t)},aoErro:t=>{sync(t);diz(t)},aoMudar(docs){const D={};let c={};for(const x of docs){if(x.id==='cfg')c=x.dados;else if(x.id.startsWith('d-')&&x.id.slice(2)>=INI)D[x.id.slice(2)]=x.dados}
   for(const id in fila)if(fila[id]||sujo.has(id)){if(id==='cfg')c=S.cfg;else if(!demo())D[id.slice(2)]=S.days[id.slice(2)]}
   S.real=D;const E=demo()?S.days:D,novo=JSON.stringify([c,E])!==JSON.stringify([S.cfg,S.days]);S.cfg=c;S.days=E;
-  if(!S.pronto){S.pronto=true;render();diz(humor());if(!Object.keys(c).length&&!Object.keys(D).length)boasVindas()}else if(novo&&!$('#dlg').open)render()}})}
+  if(!S.pronto){S.pronto=true;render();diz(humor());if(!Object.keys(c).length&&!Object.keys(D).length){const abre=()=>$('#abre').hidden&&!V?boasVindas():setTimeout(abre,300);abre()}}else if(novo&&!$('#dlg').open)render()}})}
 /* demonstração: 12 dias inventados, só na memória */
 function vitrine(){S.modo='vitrine';S.cfg={kg:78,kg0:80,alt:176,metaKg:80};const h=hoje();S.days={};if(!demo())for(let i=1;i<=12;i++){const d=add(h,-i);if(d<INI)break;S.days[d]={e:{0:true,1:true,2:i%4>0},agua:i%5?4000:1500,sono:i%3>0,ref:{cafe:true,almoco:true,lanche:i%2>0,jantar:true,ceia:i%3>0},tr:{natacao:i%3===0,muay:i%3===1,forca:i%4===0},kg:78+i*.1,cin:88+i*.1}}
  S.pronto=true;comeca();sync('Demonstração, nada é salvo');render();diz(humor())}
-function boasVindas(){const d=$('#dlg');d.innerHTML=`<div class="px"><h2>Primeira vez aqui</h2><p>Se você tem um arquivo com a sua rotina, traga agora. Ele vai direto para o seu banco de dados.</p><div class="row"><button class="btn" data-a="traz">Escolher arquivo</button><button class="btn alt" data-a="fecha">Começar do zero</button></div></div>`;d.showModal()}
-function baixaCopia(){const b=new Blob([JSON.stringify({app:'rota-2027',versao:1,cfg:S.cfg,days:S.real&&demo()?S.real:S.days},null,1)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`rota-2027-copia-${real()}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5e3)}
-$('#arq').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;if(!S.pronto){sync('Espere carregar para trazer os dados');return}
- let o;try{o=JSON.parse(await f.text())}catch{}if(o?.app!=='rota-2027'||typeof o.cfg!=='object'){if($('#dlg').open)$('#dlg').close();diz('Esse arquivo não é uma cópia da Rota 2027. Nada foi mudado.');return}
+function trazer(titulo,texto,sair){const d=$('#dlg');if(d.open)d.close();d.innerHTML=`<form class="px" id="ftz"><h2>${titulo}</h2><p>${texto}</p><button type="button" class="btn go" id="tzarq">Escolher arquivo</button><label>Ou cole o conteúdo do arquivo aqui<textarea id="tztxt" rows="4" spellcheck="false"></textarea></label><p class="erro" id="tzer" role="alert"></p><div class="row"><button class="btn">Trazer texto colado</button><button type="button" class="btn alt" data-a="fecha">${sair}</button></div></form>`;d.showModal();
+ $('#tzarq').onclick=()=>$('#arq').click();$('#ftz').onsubmit=e=>{e.preventDefault();recebe($('#tztxt').value,t=>$('#tzer').textContent=t)}}
+const boasVindas=()=>trazer('Primeira vez aqui','Se você tem os dados da sua rotina, traga agora. Eles vão direto para o seu banco.','Começar do zero');
+function baixaCopia(){const b=new Blob([JSON.stringify({app:'rota-2027',versao:1,cfg:S.cfg,days:S.real&&demo()?S.real:S.days},null,1)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`fauna-xp-copia-${real()}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5e3)}
+$('#arq').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(f)recebe(await f.text(),t=>{if($('#tzer'))$('#tzer').textContent=t;else diz(t)})});
+function recebe(txt,erro){if(!S.pronto){erro('Espere carregar para trazer os dados.');return}
+ let o;try{o=JSON.parse(txt)}catch{}if(o?.app!=='rota-2027'||!o.cfg||typeof o.cfg!=='object'){erro('Isso não é uma cópia dos dados deste site. Nada foi mudado.');return}
  if($('#dlg').open)$('#dlg').close();S.cfg={...S.cfg,...o.cfg};grava('cfg');
  const dias=Object.entries(o.days||{}).filter(([d])=>/^\d{4}-\d\d-\d\d$/.test(d)&&d>=INI);if(!demo())for(const[d,v]of dias){S.days={...S.days,[d]:v};grava('d-'+d)}
- render();diz(`Dados no lugar: ficha, semana e datas${dias.length&&!demo()?`, mais ${dias.length} dias`:''}.`)});
+ render();diz(`Dados no lugar: ficha, semana e datas${dias.length&&!demo()?`, mais ${dias.length} dias`:''}.`)}
 navega(1);
 if(window.Nuvem)ligar();else{const t=setTimeout(()=>sync('Não carregou. Atualize a página.'),1e4);addEventListener('nuvem',()=>{clearTimeout(t);ligar()},{once:true})}
 function ligar(){if(Nuvem.configurado)Nuvem.observar(u=>{if(u){if(!ses)conecta(u)}else if(S.modo!=='vitrine'&&!entrou)telaLogin()});else telaLogin()}
